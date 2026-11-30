@@ -423,7 +423,8 @@
     "category": "core",
     "definition": "Model-based RL learns or uses a model of the environment's dynamics to plan (AlphaZero, MuZero). Model-free RL learns a policy or value directly from experience. LLM post-training is almost entirely model-free.",
     "see_also": [
-      "Monte Carlo Tree Search (MCTS)"
+      "Monte Carlo Tree Search (MCTS)",
+      "World model"
     ]
   },
   {
@@ -917,6 +918,17 @@
     ]
   },
   {
+    "term": "World model",
+    "category": "env",
+    "definition": "A model that predicts how an environment will respond to actions, so an agent can be trained or plan against a simulation instead of the real system. For LLM agents this increasingly means using another LLM to simulate tools, websites or users, which is cheaper and more scalable than running the real thing.",
+    "note": "Simulated environments scale easily but can be wrong in ways a real system never is, and an LLM simulator can be gamed. In security that matters a lot: an exploit only counts if it works on real software. That is the case for execution-backed environments over simulated ones.",
+    "see_also": [
+      "Model-based vs. model-free",
+      "RL environment (for LLMs)",
+      "Verifier"
+    ]
+  },
+  {
     "term": "Benchmark",
     "category": "eval",
     "definition": "A fixed task set with a scoring method used to compare models (SWE-bench, MMLU, Cybench). Labs report headline numbers on them, and saturated or contaminated benchmarks push demand for fresh evaluations.",
@@ -1040,7 +1052,8 @@
     "category": "sec",
     "definition": "A flaw that can be exploited to violate security. A CVE is an identifier for a specific public vulnerability; a CWE is a category of weakness (for example CWE-787, out-of-bounds write).",
     "see_also": [
-      "Proof of concept (PoC)"
+      "Proof of concept (PoC)",
+      "Known Exploited Vulnerabilities (KEV)"
     ]
   },
   {
@@ -1127,6 +1140,18 @@
     "definition": "Programs paying researchers for valid vulnerability reports. They generate real-world, human-validated vulnerability data and triage expertise, a source of realistic tasks and grading judgment.",
     "see_also": [
       "Ground truth"
+    ]
+  },
+  {
+    "term": "Known Exploited Vulnerabilities (KEV)",
+    "category": "sec",
+    "aka": "CISA KEV catalog",
+    "definition": "CISA's public list of vulnerabilities confirmed to be exploited by real attackers. US federal agencies must patch listed bugs by set deadlines, and many companies use the list to decide what to fix first.",
+    "note": "In November 2026, a Drupal flaw found by Anthropic's AI scanner was added to KEV within days of its patch, with a three-day federal deadline. It is a vivid example of AI-found bugs becoming real-world attacks, and of why AppSec leaders prioritize by exploitation rather than raw counts.",
+    "see_also": [
+      "Vulnerability (CVE / CWE)",
+      "Patch / remediation",
+      "Exploit"
     ]
   }
 ]
