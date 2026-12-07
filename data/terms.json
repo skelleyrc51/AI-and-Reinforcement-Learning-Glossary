@@ -581,7 +581,8 @@
     "category": "algo",
     "definition": "Ordering training tasks from easier to harder, or adapting difficulty to the model's current skill, so there is always learnable signal.",
     "see_also": [
-      "Pass rate / difficulty band"
+      "Pass rate / difficulty band",
+      "Cascade RL"
     ]
   },
   {
@@ -743,6 +744,18 @@
     ]
   },
   {
+    "term": "Cascade RL",
+    "category": "post",
+    "aka": "multi-stage RL, domain-wise RL",
+    "definition": "Running RL post-training as a sequence of stages, one domain at a time (for example math, then coding, then tool use), instead of mixing every kind of task into a single run. NVIDIA's Nemotron-Cascade work popularized the approach, and its Nemotron 3 Super model used six sequential RL stages.",
+    "note": "When labs train domain by domain, a security stage needs its own deep, high-quality environment set rather than a handful of tasks mixed into a general run. That is a useful framing for positioning a dedicated security RLE.",
+    "see_also": [
+      "Post-training",
+      "Curriculum learning",
+      "RL environment (for LLMs)"
+    ]
+  },
+  {
     "term": "RL environment (for LLMs)",
     "category": "env",
     "definition": "A packaged, reproducible setting a model can act in during RL training: a task prompt, a sandboxed world (repo, binary, network, browser), tools, and a grader that emits reward. Labs buy or build these at scale; quality, diversity and resistance to hacking are what differentiate them.",
@@ -896,7 +909,8 @@
     "definition": "The systems that spin up environment instances, run policy inference, execute tools and collect trajectories at scale, often thousands of concurrent sandboxes. Environment startup time and reliability directly affect training cost.",
     "see_also": [
       "Rollout",
-      "Sandbox"
+      "Sandbox",
+      "RLOps"
     ]
   },
   {
@@ -914,6 +928,18 @@
     "definition": "Evidence that a task can actually be completed, such as a reference solution or a working exploit. Unsolvable tasks waste compute and poison the reward signal.",
     "see_also": [
       "Ground truth"
+    ]
+  },
+  {
+    "term": "RLOps",
+    "category": "env",
+    "aka": "RL operations",
+    "definition": "The operational side of running RL training for LLMs, the RL counterpart of MLOps: keeping rollouts, reward computation and policy updates running reliably at scale, watching training health, and catching failures before they waste compute.",
+    "note": "A November 2026 survey framed it as its own discipline. For environment vendors, the practical questions are operational: how often environments crash or hang, how fast they start, and whether failures are reported cleanly. Infrastructure teams judge environments on these as much as on task quality.",
+    "see_also": [
+      "Rollout infrastructure",
+      "Sandbox",
+      "Sample efficiency"
     ]
   },
   {
