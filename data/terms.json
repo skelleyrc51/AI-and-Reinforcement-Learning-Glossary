@@ -1040,7 +1040,8 @@
     "category": "sec",
     "definition": "A flaw that can be exploited to violate security. A CVE is an identifier for a specific public vulnerability; a CWE is a category of weakness (for example CWE-787, out-of-bounds write).",
     "see_also": [
-      "Proof of concept (PoC)"
+      "Proof of concept (PoC)",
+      "CVSS"
     ]
   },
   {
@@ -1083,7 +1084,8 @@
     "category": "sec",
     "definition": "A code change that removes a vulnerability. A good grader checks both that the PoC no longer works and that functionality and tests still pass, because deleting the feature also 'fixes' the bug.",
     "see_also": [
-      "Reward hacking"
+      "Reward hacking",
+      "Shift-left security"
     ]
   },
   {
@@ -1127,6 +1129,29 @@
     "definition": "Programs paying researchers for valid vulnerability reports. They generate real-world, human-validated vulnerability data and triage expertise, a source of realistic tasks and grading judgment.",
     "see_also": [
       "Ground truth"
+    ]
+  },
+  {
+    "term": "Shift-left security",
+    "category": "sec",
+    "definition": "Finding and fixing vulnerabilities earlier in software development (while code is written, built and tested) rather than after release. 'Left' refers to the start of the development timeline. AI agents are now being built directly into build and test pipelines to do this automatically.",
+    "note": "In December 2026, Microsoft described AI agents running inside the Windows build pipeline that found hundreds of previously unknown vulnerabilities before release. AppSec leaders want agents that catch bugs before shipping, and those agents need realistic training and evaluation on real code.",
+    "see_also": [
+      "Patch / remediation",
+      "Fuzzing",
+      "Vulnerability (CVE / CWE)"
+    ]
+  },
+  {
+    "term": "CVSS",
+    "category": "sec",
+    "aka": "Common Vulnerability Scoring System",
+    "definition": "The standard 0–10 scale for rating how severe a vulnerability is, based on things like how easy it is to exploit and how much damage it can do. Scores of 9.0 and above are 'critical' and 7.0–8.9 are 'high'.",
+    "note": "Almost every AI bug-finding announcement now reports what share of findings are high or critical. It is a useful sanity check: a large count of low-severity findings means far less than a handful of critical ones. For graders, severity is a natural basis for tiered rewards.",
+    "see_also": [
+      "Vulnerability (CVE / CWE)",
+      "Tiered / partial-credit reward",
+      "Crash triage / deduplication"
     ]
   }
 ]
