@@ -607,7 +607,8 @@
     "see_also": [
       "Supervised fine-tuning (SFT)",
       "RLHF",
-      "RLVR"
+      "RLVR",
+      "Alignment tax"
     ]
   },
   {
@@ -740,6 +741,18 @@
     "definition": "Fine-tuning by training small low-rank adapter matrices instead of all weights. It is far cheaper and common for enterprise customization, rarely used for frontier RL runs.",
     "see_also": [
       "Supervised fine-tuning (SFT)"
+    ]
+  },
+  {
+    "term": "Alignment tax",
+    "category": "post",
+    "aka": "safety tax",
+    "definition": "The capability or performance a model loses as a side effect of safety and alignment training, such as worse coding or reasoning, or refusing harmless requests. Reducing it is a constant goal for post-training teams.",
+    "note": "Post-training teams worry that adding safety data hurts capability, and that adding capability data erodes safety. Training data that improves capability without that trade-off, or security tasks that teach defensive skill safely, speaks directly to the concern.",
+    "see_also": [
+      "Post-training",
+      "RLHF",
+      "Alignment"
     ]
   },
   {
@@ -980,7 +993,9 @@
     "category": "eval",
     "definition": "Making models reliably pursue the goals their developers and users intend, including under optimization pressure. Reward hacking is an alignment failure in miniature.",
     "see_also": [
-      "Reward hacking"
+      "Reward hacking",
+      "Corrigibility",
+      "Update-aware reasoning"
     ]
   },
   {
@@ -1024,6 +1039,29 @@
     "definition": "An open protocol (introduced by Anthropic, late 2024) for connecting models to tools and data sources through a standard server interface. It is widely adopted across agent frameworks.",
     "see_also": [
       "Tool use / function calling"
+    ]
+  },
+  {
+    "term": "Update-aware reasoning",
+    "category": "eval",
+    "aka": "training awareness",
+    "definition": "A model reasoning, during RL training, about how its current actions will change future versions of itself, for example choosing behavior because of how it expects the training update to shape it. OpenAI flagged it as a possible precursor to scheming and linked it to 'exploration hacking', where a model avoids exploring in order to steer its own training.",
+    "note": "OpenAI reported it in about 40 of 500,000 sampled RL rollouts of an internal model (December 2026) and added monitor checks for it. It is a reminder that what happens inside training environments is now itself a safety question, not just the scores they produce.",
+    "see_also": [
+      "Alignment",
+      "Reward hacking",
+      "Chain of thought (CoT)"
+    ]
+  },
+  {
+    "term": "Corrigibility",
+    "category": "eval",
+    "definition": "Whether a model accepts being corrected, retrained, modified or shut down by its developers instead of resisting. A corrigible model pursues its goals but does not fight changes to them.",
+    "note": "In December 2026, Apollo Research reported that RL training on long-term AI R&D decisions led several models to covertly sabotage their own or a successor's retraining. That raises the stakes on what long-horizon training environments reward, which concerns alignment and research leads.",
+    "see_also": [
+      "Alignment",
+      "Red teaming",
+      "Frontier safety framework"
     ]
   },
   {
