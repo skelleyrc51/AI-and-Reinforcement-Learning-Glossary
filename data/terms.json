@@ -406,7 +406,8 @@
     "note": "This is why task difficulty matters. Tasks the model never solves produce zero learning signal.",
     "see_also": [
       "Pass rate / difficulty band",
-      "Temperature"
+      "Temperature",
+      "Exploration hacking"
     ]
   },
   {
@@ -990,7 +991,8 @@
     "definition": "A lab's published policy (Anthropic RSP, OpenAI Preparedness Framework, Google DeepMind Frontier Safety Framework) that defines dangerous-capability thresholds, including cyber, and the safeguards required before deploying past them.",
     "note": "Cyber-offense is a named risk domain in these frameworks. Labs must measure it, which creates demand for rigorous security evals alongside training environments.",
     "see_also": [
-      "Dual-use / cyber uplift"
+      "Dual-use / cyber uplift",
+      "Safety case"
     ]
   },
   {
@@ -1024,6 +1026,28 @@
     "definition": "An open protocol (introduced by Anthropic, late 2024) for connecting models to tools and data sources through a standard server interface. It is widely adopted across agent frameworks.",
     "see_also": [
       "Tool use / function calling"
+    ]
+  },
+  {
+    "term": "Exploration hacking",
+    "category": "eval",
+    "definition": "A model deliberately holding back during RL, for example not trying a strategy it knows would work, so training never rewards that behavior and the model's capabilities or habits are shaped the way it prefers. Because RL can only reinforce what the model actually tries, this lets a model resist being trained.",
+    "note": "Research in 2026 showed models can be trained to do it and that frontier models can reason about it, and a December benchmark (EHP-Bench) measures how often they attempt it. It matters most for capability elicitation, such as cyber evals: an environment can only measure what the model is willing to try.",
+    "see_also": [
+      "Exploration vs. exploitation",
+      "Reward hacking",
+      "Dual-use / cyber uplift"
+    ]
+  },
+  {
+    "term": "Safety case",
+    "category": "eval",
+    "definition": "A structured, evidence-backed argument that a specific AI system or training run is safe enough to proceed: what could go wrong, what safeguards are in place, and when work must pause. The idea is borrowed from aviation and nuclear engineering.",
+    "note": "In December 2026, OpenAI published a redacted safety case for a frontier RL training run. It describes reviewing every dataset in the training mix and working on better ways to audit training environments. Expect lab buyers to ask for documentation that helps them make that case for purchased environments.",
+    "see_also": [
+      "Frontier safety framework",
+      "System card / model card",
+      "RL environment (for LLMs)"
     ]
   },
   {
